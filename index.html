@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Pemilihan Kursi Bioskop - NFA</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🎬 Sistem Pemilihan Kursi Bioskop</h1>
+        <p class="subtitle">
+          Implementasi Non-deterministic Finite Automaton (NFA)
+        </p>
+      </header>
+
+      <div class="main-content">
+        <div class="movie-info">
+          <div class="movie-details">
+            <h2 id="movie-title">Avengers: Endgame</h2>
+            <div class="movie-meta">
+              <span class="movie-rating">PG-13</span>
+              <span class="movie-duration">⏱ 181 Menit</span>
+              <span class="movie-genre">Action, Adventure, Drama</span>
+            </div>
+          </div>
+          <div class="showtime-info">
+            <div class="showtime-label">Jam Tayang:</div>
+            <select id="showtime-select" class="showtime-select">
+              <option value="10:00">10:00 WIB</option>
+              <option value="13:30">13:30 WIB</option>
+              <option value="16:45" selected>16:45 WIB</option>
+              <option value="19:20">19:20 WIB</option>
+              <option value="22:00">22:00 WIB</option>
+            </select>
+            <div class="showtime-date" id="showtime-date"></div>
+          </div>
+        </div>
+
+        <div class="cinema-screen">
+          <div class="screen-label">LAYAR BIOSKOP</div>
+        </div>
+
+        <div class="seat-selection-area">
+          <div class="legend">
+            <div class="legend-item">
+              <div class="seat-preview available"></div>
+              <span>Tersedia</span>
+            </div>
+            <div class="legend-item">
+              <div class="seat-preview selected"></div>
+              <span>Terpilih</span>
+            </div>
+            <div class="legend-item">
+              <div class="seat-preview reserved"></div>
+              <span>Tersimpan</span>
+            </div>
+            <div class="legend-item">
+              <div class="seat-preview occupied"></div>
+              <span>Terisi</span>
+            </div>
+            <div class="legend-item">
+              <div class="seat-preview locked"></div>
+              <span>Terkunci</span>
+            </div>
+          </div>
+
+          <div id="seat-grid" class="seat-grid"></div>
+        </div>
+
+        <div class="control-panel">
+          <div class="info-panel">
+            <div class="info-item">
+              <span class="info-label">Kursi Dipilih:</span>
+              <span id="selected-count">0</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Total Harga:</span>
+              <span id="total-price">Rp 0</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Waktu Tersisa:</span>
+              <span id="timer">5:00</span>
+            </div>
+          </div>
+
+          <div class="selected-seats-list">
+            <h3>Kursi yang Dipilih:</h3>
+            <div id="selected-seats-display">Belum ada kursi dipilih</div>
+          </div>
+
+          <div class="action-buttons">
+            <button id="confirm-btn" class="btn btn-primary" disabled>
+              Konfirmasi
+            </button>
+            <button id="cancel-btn" class="btn btn-secondary" disabled>
+              Batal
+            </button>
+            <button id="reset-btn" class="btn btn-danger">Reset</button>
+          </div>
+
+          <div id="notification" class="notification"></div>
+        </div>
+      </div>
+
+      <div class="state-log">
+        <h3>Log Transisi State (NFA)</h3>
+        <div id="state-log-content"></div>
+      </div>
+    </div>
+
+    <!-- Modal Kupon/Tiket -->
+    <div id="ticket-modal" class="ticket-modal">
+      <div class="ticket-modal-content">
+        <div class="ticket-header">
+          <h2>🎫 Tiket Bioskop</h2>
+          <button class="close-modal" id="close-ticket-modal">&times;</button>
+        </div>
+        <div class="tickets-container" id="tickets-container">
+          <!-- Tiket akan di-generate di sini -->
+        </div>
+        <div class="ticket-footer">
+          <button class="btn btn-primary" id="print-ticket-btn">
+            Cetak Semua Tiket
+          </button>
+          <button class="btn btn-secondary" id="close-ticket-btn">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="nfa.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
